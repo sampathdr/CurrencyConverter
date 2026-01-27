@@ -29,4 +29,14 @@ jobs:
     - name: Build
       run: dotnet build --no-restore
     - name: Test
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test --no-build --verbosity normal  
+     - name: Upload build artifact
+       uses: actions/upload-artifact@v6.0.0
+      with:
+          name: build-artifact
+          path: build/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+          overwrite: false
+          include-hidden-files: false
