@@ -30,8 +30,8 @@ jobs:
       run: dotnet build --no-restore
     - name: Test
       run: dotnet test --no-build --verbosity normal  
-     - name: Upload build artifact
-       uses: actions/upload-artifact@v6.0.0
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v6.0.0
       with:
           name: build-artifact
           path: build/
