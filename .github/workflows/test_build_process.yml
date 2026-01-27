@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-
+    name: Build, Test and upload artifacts
     runs-on: ubuntu-latest
 
     # Set the default working directory for run steps to your project folder
