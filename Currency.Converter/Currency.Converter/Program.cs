@@ -6,9 +6,9 @@ builder.Services.AddOpenApi();
 
 var currencyApiConfig = builder.Configuration.GetSection("CurrencyApi");
 var baseUrl = currencyApiConfig["BaseUrl"] ??
-              throw new InvalidOperationException("CurrencyApi:BaseUrl is required in configuration");
+              throw new InvalidOperationException("CurrencyApi: BaseUrl is required in configuration");
 var apiKey = currencyApiConfig["ApiKey"] ??
-             throw new InvalidOperationException("CurrencyApi:ApiKey is required in configuration");
+             throw new InvalidOperationException("CurrencyApi: ApiKey is required in configuration");
 
 builder.Services.AddHttpClient<CurrencyApiClient>(client =>
 {
@@ -28,3 +28,4 @@ app.UseHttpsRedirection();
 app.MapGet("/convert/{currencyCode}", CurrencyConversion.Handle).WithName("ConvertCurrency");
 
 app.Run();
+
