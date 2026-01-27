@@ -63,7 +63,7 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
-          "${{ runner.temp }}/scanner/dotnet-sonarscanner" begin /k:"sampathdr_CurrencyConverter" /o:"sampathdr" /d:sonar.login="${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="https://sonarcloud.io"
+          "${{ runner.temp }}/scanner/dotnet-sonarscanner" begin /k:"sampathdr_CurrencyConverter" /o:"sampathdr" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="https://sonarcloud.io"
 
       - name: Build
         run: dotnet build --no-restore
